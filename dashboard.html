@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>课勤 · 我的出勤计算器</title>
+  <link rel="icon" href="assets/icon-48.png">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="planner.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#overview"><img src="assets/icon-48.png" alt=""><span>课勤 <small>作品集演示版</small></span></a>
+    <nav aria-label="主导航">
+      <a href="#overview" data-nav="overview">出勤总览</a>
+      <a href="#planner" data-nav="planner">达标课表</a>
+      <a href="#records" data-nav="records">课堂记录</a>
+      <a href="#connect" data-nav="connect">连接学校</a>
+      <a href="#settings" data-nav="settings">课程设置</a>
+    </nav>
+    <span id="storage-label" class="local-label">本机保存</span>
+  </header>
+  <main id="app" tabindex="-1"><p>正在载入你的课程…</p></main>
+  <footer class="app-footer"><span>课勤 · 按分钟核算</span><span>学校确认的课堂记录与规则为准。</span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog id="record-dialog" aria-labelledby="record-heading">
+    <form id="record-form">
+      <div class="dialog-heading">
+        <h2 id="record-heading">登记一堂课</h2>
+        <button type="button" class="icon-button close-dialog" aria-label="关闭">×</button>
+      </div>
+      <div class="dialog-scroll">
+        <input name="oldId" type="hidden">
+        <label>课程<select name="code" required></select></label>
+        <div class="form-grid">
+          <label>日期<input type="date" name="date" required></label>
+          <label>出勤状态<select name="status">
+            <option value="Present">正常出席 · 计满整堂</option>
+            <option value="Absent">整堂缺勤</option>
+            <option value="Late">迟到 · 按签到时间计</option>
+            <option value="Pending">待确认 · 暂不计入</option>
+          </select></label>
+          <label>开始时间<input type="time" name="start" required></label>
+          <label>结束时间<input type="time" name="end" required></label>
+        </div>
+        <label id="arrival-label">签到时间<input type="time" name="arrival"><small>迟到时必填。</small></label>
+        <p id="record-error" class="error" role="alert"></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button quiet close-dialog">取消</button>
+        <button type="submit" class="button primary">保存记录</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="simulation-dialog" aria-labelledby="simulation-heading">
+    <div class="dialog-heading">
+      <h2 id="simulation-heading">达标与缺课试算</h2>
+      <button type="button" class="icon-button close-dialog" aria-label="关闭">×</button>
+    </div>
+    <div class="dialog-scroll simulation-body">
+      <div class="simulation-controls">
+        <label>课程<select id="simulation-course"></select></label>
+        <label>每节课长<select id="next-length"></select></label>
+        <fieldset>
+          <legend>假设之后少上多久</legend>
+          <div class="form-grid">
+            <label>小时<input id="loss-hours" type="number" min="0" max="999" value="0" step="1"></label>
+            <label>分钟<input id="loss-minutes" type="number" min="0" max="59" value="0" step="1"></label>
+          </div>
+          <div class="actions">
+            <button type="button" class="button small" data-loss="0">余下全勤</button>
+            <button type="button" class="button small" data-loss="one" id="lose-one-class">少上一节</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="simulation-output">
+        <div id="simulation-result" aria-live="polite"></div>
+        <p class="fine-print">节数按所选课长估算，实际上课安排以学校课表为准。</p>
+      </div>
+    </div>
+  </dialog>
+  <input id="backup-file" type="file" accept="application/json,.json" hidden>
+  <script src="seed.js"></script>
+  <script src="core.js"></script>
+  <script src="planner.js"></script>
+  <script src="planner-view.js"></script>
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

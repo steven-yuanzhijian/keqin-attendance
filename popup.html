@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>课勤</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="assets/icon-48.png" width="36" height="36" alt="">
+    <div>
+      <h1>课勤</h1>
+      <p>MyPortal 读取助手</p>
+    </div>
+  </header>
+  <main>
+    <p class="instructions">打开<strong>「课堂出席」</strong>，选好要读取的课程。</p>
+    <div class="actions">
+      <button type="button" id="read" class="primary">读取当前出席页</button>
+      <button type="button" id="open">打开出勤总览</button>
+    </div>
+    <p id="message" role="status">读取后可先预览，再确认合并。</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

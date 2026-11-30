@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+
+/* A toolbar popup is sized from its contents before its viewport is known. */
+html {
+  width: 320px;
+  min-width: 320px;
+  color-scheme: light;
+  background: #f7f9fc;
+}
+
+body {
+  margin: 0;
+  padding: 16px 18px;
+  color: #192b42;
+  font: 14px/1.5 "Microsoft YaHei", system-ui, sans-serif;
+}
+
+header { display: flex; align-items: center; gap: 11px; }
+header img { flex: none; }
+h1 { margin: 0; font-size: 21px; line-height: 1.2; }
+header p { margin: 3px 0 0; color: #50627a; font-size: 12px; }
+
+.instructions { margin: 12px 0 10px; }
+.actions { display: grid; gap: 8px; }
+button {
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 12px;
+  border: 1px solid #d3deee;
+  border-radius: 8px;
+  color: #214ab3;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { background: #edf3ff; }
+button:focus-visible { outline: 2px solid #2454cc; outline-offset: 2px; }
+button.primary { border-color: #2454cc; color: #fff; background: #2454cc; }
+button.primary:hover { background: #1d43a6; }
+button:disabled { opacity: .65; cursor: wait; }
+
+#message {
+  margin: 10px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #dce4ef;
+  color: #50627a;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}

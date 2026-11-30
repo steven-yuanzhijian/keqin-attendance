@@ -1,0 +1,1 @@
+(() => globalThis.PortalAttendanceParser.readDocument(document))();

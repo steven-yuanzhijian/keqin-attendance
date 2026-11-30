@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "课勤 · MyPortal 出勤助手",
+  "version": "1.4.1",
+  "description": "读取你已登录的 VTC 出席表，按分钟计算各科到勤率与70%余量。数据保存在本机。",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://*.vtc.edu.hk/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_title": "读取 MyPortal 出席表", "default_popup": "popup.html"},
+  "options_page": "dashboard.html",
+  "content_security_policy": {"extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'"},
+  "icons": {"16": "assets/icon-16.png", "48": "assets/icon-48.png", "128": "assets/icon-128.png"}
+}
